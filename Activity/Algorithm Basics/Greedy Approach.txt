@@ -1,1 +1,20 @@
+//3.Waitlist under greedy
+
+function allocate(learners,capacities)
+  remaning=copy of capacities
+  allocation <- empty list per batch
+  waitList=empty list
+  
+  for each learner in leaners
+  placed=false
+
+for each batch in[X,Y,Z]
+    if(remaining[batch] >0)
+       add learner to allocation[batch]
+       remaining[batch]<-remaining[batch]-1
+placed=true
+break
+if not placed then
+   add learner to waitlist
+return allocation,remaining,waitlist
 
