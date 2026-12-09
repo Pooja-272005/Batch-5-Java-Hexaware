@@ -1,1 +1,11 @@
-
+FUNCTION binary_search(ids,target)
+	comps <- 0
+	left <- 0
+	right <- LENGTH(ids)-1
+	WHILE(left<=right)
+		comps <- comps+1
+		mid <- FLOOR((left+right)/2)
+		IF ids[mid] = target THEN RETURN mid,comps
+		IF ids[mid] < target THEN left <- mid+1
+		ELSE right <- mid -1
+	RETURN -1
