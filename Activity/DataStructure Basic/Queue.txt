@@ -1,1 +1,23 @@
+//Stack on a Plain List
+
+class Stack
+  Function stack()
+     this.item<-empty list
+   Fuction push(item)
+     Append item to this.item
+
+Function pop()
+   if this.isEmpty return false
+    remove item from this.item
+
+Function peek()
+   if this.isEmpty () then return false
+   return this.item[length(this.item)-1]
+
+Function isEmpty()
+   return length(this.item)=0
+
+  Function size()
+return length(this.item)
+
 
