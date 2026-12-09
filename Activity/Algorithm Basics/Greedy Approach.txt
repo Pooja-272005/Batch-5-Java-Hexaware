@@ -1,4 +1,4 @@
-//3.Waitlist under greedy
+//3.Waitlist
 
 function allocate(learners,capacities)
   remaning=copy of capacities
