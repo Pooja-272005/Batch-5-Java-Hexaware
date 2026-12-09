@@ -1,8 +1,8 @@
 
-FUNCTION linear_search(ids,target)
+Function linear_search(ids,target)
 	comps <- 0
-	FOR i <- 0 TO LENGTH(ids)-1
+	for i <- 0 TO Length(ids)-1
 		comps <- comps+1
-		IF ids[i] == target THEN
+		If ids[i] = target then
 			RETURN i,comps
-	RETURN -1
+	return -1
