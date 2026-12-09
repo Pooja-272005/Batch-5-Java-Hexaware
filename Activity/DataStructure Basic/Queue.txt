@@ -1,23 +1,31 @@
-//Stack on a Plain List
+//Queue on a Plain List
 
-class Stack
-  Function stack()
-     this.item<-empty list
-   Fuction push(item)
-     Append item to this.item
+Class Queue
+  Function Queue()
+    this.item=empty list
+   this.shift=0
+  Function enqueue(item)
+   append item to this.item
 
-Function pop()
-   if this.isEmpty return false
-    remove item from this.item
+Function Dequeue()
+  if this.isEmpty() then return "empty"
+  front=this.item[0]
+  this.shift=this.shift+length[this.item]-1
+remove this.item
+return front
 
 Function peek()
-   if this.isEmpty () then return false
-   return this.item[length(this.item)-1]
+if this.isEmpty() then return "empty"
+   return this.item[0]
 
 Function isEmpty()
-   return length(this.item)=0
+    return length[this.item]=0
 
-  Function size()
-return length(this.item)
+Function size()
+    return length[this.item]
+
+
+
+
 
 
