@@ -1,1 +1,13 @@
 
+//2.Small-Batch Rule
+FUNCTION recommend(batches, course, session)
+    best <- NONE
+    best_score <- -1
+    FOR EACH batch IN batches
+        s <- score(batch, course, session)
+        PRINT batch.name, ":", s
+        IF s > best_score THEN
+            best <- batch
+            best_score <- s
+    RETURN best.name
+
