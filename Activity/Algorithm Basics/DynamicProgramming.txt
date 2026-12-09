@@ -1,0 +1,8 @@
+//Climbing Stairs 
+memo <- empty map
+FUNCTION climb_ways(n)
+    IF n < 2 THEN RETURN 1
+    IF n IN memo THEN
+        RETURN memo[n]
+    memo[n] <- climb_ways(n-1) + climb_ways(n-2)
+    RETURN memo[n]
