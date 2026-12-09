@@ -1,1 +1,17 @@
 
+//Count the Steps 
+
+function count_steps(ids,target)
+low=0
+high=length(ids)-1
+step=0
+   while low <= high
+    mid=floor(low+high)/2
+    step=step+1
+  if(ids[mid] = target then 
+  return mid,step
+ else if ids[mid]<target
+   low=mid+1
+else
+   high= mid-1
+return -1,steps
