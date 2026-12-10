@@ -1,1 +1,24 @@
+//Code insertion sort and merge sort by hand forlearner records, sorted by marks.
 
+Function insertion_sort(records)
+    comparisons <- 0
+    For i <- 1 to length(records)-1
+
+        key <- records[i]
+        j <- i-1
+
+        While j >= 0
+
+            comparisons <- comparisons + 1
+
+            If records[j].marks > key.marks
+
+                records[j+1] <- records[j]
+                j <- j-1
+
+            Else
+                Break
+
+        records[j+1] <- key
+
+    Return records, comparisons
