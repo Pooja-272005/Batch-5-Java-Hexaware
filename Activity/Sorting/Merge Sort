@@ -1,1 +1,52 @@
+//Code insertion sort and merge sort by hand for learner records, sorted by marks.
+Function merge_sort(records)
 
+    comparisons <- 0
+
+    Function sort(arr)
+
+        If length(arr) <= 1
+            Return arr
+
+        mid <- Floor(length(arr)/2)
+
+        left <- sort(arr[0 to mid-1])
+        right <- sort(arr[mid to end])
+
+        Return merge(left, right)
+
+
+    Function merge(left, right)
+
+        result <- empty list
+
+        i <- 0
+        j <- 0
+
+        While i < length(left) AND j < length(right)
+
+            comparisons <- comparisons + 1
+
+            If left[i].marks <= right[j].marks
+
+                Append left[i] to result
+                i <- i+1
+
+            Else
+
+                Append right[j] to result
+                j <- j+1
+
+        While i < length(left)
+            Append left[i] to result
+            i <- i+1
+
+        While j < length(right)
+            Append right[j] to result
+            j <- j+1
+
+        Return result
+
+    sorted_records <- sort(records)
+
+    Return sorted_records, comparisons
