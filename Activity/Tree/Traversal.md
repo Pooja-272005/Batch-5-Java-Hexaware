@@ -1,5 +1,6 @@
 
-```Implement preorder, inorder and postorder  recursively on the category BST.
+```
+//Implement preorder, inorder and postorder  recursively on the category BST.
     IF node = NULL THEN RETURN
     PRINT node.name
     preorder(node.left)
