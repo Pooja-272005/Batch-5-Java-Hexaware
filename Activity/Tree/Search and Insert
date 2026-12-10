@@ -1,1 +1,75 @@
+// SEARCH
+FUNCTION search(node, name)
 
+    IF node = NULL THEN
+        RETURN FALSE
+
+    IF node.name = name THEN
+        RETURN TRUE
+
+    IF name < node.name THEN
+        RETURN search(node.left, name)
+
+    ELSE
+        RETURN search(node.right, name)
+
+
+// INSERT
+FUNCTION insert(node, name)
+
+    IF node = NULL THEN
+        RETURN NEW Node(name)
+
+    IF name < node.name THEN
+        node.left <- insert(node.left, name)
+
+    ELSE IF name > node.name THEN
+        node.right <- insert(node.right, name)
+
+    RETURN node
+------------------------------------------------------------------------------------------------------------------------
+DRY RUN
+
+1. SEARCH Data
+Java → Cloud → Data
+Data found.
+true
+
+
+2. SEARCH Devops
+
+Java → Cloud → Data → NULL
+DevOps not found.
+return false
+
+
+3. INSERT Devops
+
+Java -> Cloud → Data → Right
+Insert DevOps.
+
+
+4. INSERT Testing
+
+Java → Mobile → Python → Web → Left
+Insert Testing.
+
+
+5. INSERT java
+
+Java already exisit
+
+
+6. INORDER OUTPUT
+
+AI
+Cloud
+Data
+DevOps
+Java
+Mobile
+Python
+Testing
+Web
+
+Total = 9 categories
