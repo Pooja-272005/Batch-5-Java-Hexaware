@@ -43,7 +43,234 @@ categories ← ["Java", "Cloud", "Mobile", "Python", "AI", "Data Science", "Web"
 FOR EACH name IN categories
     root ← insert(root, name)
 
+BST – DRY RUN
 
 
-Dry run
+
+1. INSERT (Java)
+
+insert(NULL, Java)
+
+Root = NULL
+Create Java node.
+
+  
+
+2. INSERT (Cloud)
+
+insert(Java, Cloud)
+
+Cloud < Java 
+
+node.left = insert(NULL, Cloud)
+
+  
+
+
+3. INSERT (Mobile)
+
+insert(Java, Mobile)
+
+Mobile < Java 
+Mobile > Java 
+
+node.right = insert(NULL, Mobile)
+
+
+
+
+4. INSERT (Python)
+
+insert(Java, Python)
+
+Python < Java 
+Python > Java 
+
+insert(Mobile, Python)
+
+Python < Mobile 
+Python > Mobile 
+
+node.right = insert(NULL, Python)
+
+
+
+5. INSERT (AI)
+
+insert(Java, AI)
+
+AI < Java 
+
+insert(Cloud, AI)
+
+AI < Cloud 
+
+node.left = insert(NULL, AI)
+
+  
+6. INSERT (DS)
+
+insert(Java, DS)
+
+DS < Java 
+
+insert(Cloud, DS)
+
+DS < Cloud 
+DS > Cloud 
+
+
+
+
+7. INSERT (Web)
+
+insert(Java, Web)
+
+Web < Java 
+Web > Java 
+
+insert(Mobile, Web)
+Web < Mobile 
+Web > Mobile 
+
+insert(Python, Web)
+
+Web < Python 
+Web > Python 
+
+node.right = insert(NULL, Web)
+
+
+//height
+1. Height(AI)
+
+N-L = -1
+N-R = -1
+
+Height(AI) = 1 + max(-1, -1)
+           = 1 + (-1)
+           = 0
+
+
+2. Height(DS)
+
+N-L = -1
+N-R = -1
+
+Height(DS) = 1 + max(-1, -1)
+           = 0
+
+
+3. Height(Cloud)
+
+N-L = AI = 0
+N-R = DS = 0
+
+Height(Cloud) = 1 + max(0, 0)
+              = 1
+
+
+4. Height(Web)
+
+N-L = -1
+N-R = -1
+
+Height(Web) = 1 + max(-1, -1)
+            = 0
+
+
+5. Height(Python)
+
+N-L = -1
+N-R = Web = 0
+
+Height(Python) = 1 + max(-1, 0)
+               = 1
+
+
+6. Height(Mobile)
+
+N-L = -1
+N-R = Python = 1
+
+Height(Mobile) = 1 + max(-1, 1)
+               = 1 + 1
+               = 2
+
+
+7. Height(Java)
+
+N-L = Cloud = 1
+N-R = Mobile = 2
+
+Height(Java) = 1 + max(1, 2)
+             = 1 + 2
+             = 3
+
+
+Final Height = 3
+
+
+//BST – COUNT NODES
+
+
+
+1. Count_Nodes(AI)
+
+= 1 + 0 + 0
+= 1
+
+
+2. Count_Nodes(DS)
+
+= 1 + 0 + 0
+= 1
+
+
+3. Count_Nodes(Cloud)
+
+= 1 + Count_Nodes(AI) + Count_Nodes(DS)
+= 1 + 1 + 1
+= 3
+
+
+4. Count_Nodes(Web)
+
+= 1 + 0 + 0
+= 1
+
+
+5. Count_Nodes(Python)
+
+= 1 + Count_Nodes(NULL) + Count_Nodes(Web)
+= 1 + 0 + 1
+= 2
+
+
+6. Count_Nodes(Mobile)
+
+= 1 + Count_Nodes(NULL) + Count_Nodes(Python)
+= 1 + 0 + 2
+= 3
+
+
+7. Count_Nodes(Java)
+
+= 1 + Count_Nodes(Cloud) + Count_Nodes(Mobile)
+= 1 + 3 + 3
+= 7
+
+
+Total= 7
+
+
+
+
+
+
+
+
+
+
+
 
