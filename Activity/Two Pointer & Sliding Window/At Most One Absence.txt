@@ -1,1 +1,62 @@
 
+//At Most One Absence
+
+Function Absence(days)
+   best<-0
+  best_start<-0
+  left<-0
+  absenceC<-0
+  for right 0 to length(days)-1
+     if days[right]=0 then
+           absenceC=  absenceC+1
+    while absenceC >1
+       if days[left]=0 then 
+          absenceC=  absenceC-1
+       left<-left+1
+   if right-left+1 > best
+     best<-right-left+1
+return best,best_start+1,best_start+best
+
+Dry run
+days = [1, 1, 0, 1, 0]
+1.r=0
+   if 1 == 0 no
+   if 0-0+1>0 then
+   best=1
+
+2.r=1
+  if 1==0
+if 1-0+1>1  no
+
+3.r=2
+if 0 == 0
+absenceC=1
+
+if 2-0+1>1 =>3>1
+best=3
+best_start=0
+
+4.r=3
+if 1 == 0 no 
+if 3-0+1>3 ..4>3
+best=4
+best_start=0
+
+5.r=4
+if 0 == 0
+absenceC=2
+ while absence >1
+   if 1==0 no 
+left=1
+  if 1 == 0 no
+left =2
+  if 0 == 0 then 
+  absenceC=1
+  left=3
+
+if 4-3+1>4 no 
+so output is 4,1,4
+
+
+
+
