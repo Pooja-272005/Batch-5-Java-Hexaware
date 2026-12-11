@@ -1,1 +1,84 @@
 
+//Rolling Score Average
+
+Funtion(scores,k)
+avg<- empty list
+best<-0
+best_start<-0
+windowSum<-0
+for right to length(scores)-1
+    windowSum=windowSum+scores[right]
+   if right >= k
+  windowSum=windowSum-scores[right-k+1]
+    if right >= k-1
+      Append ROUND(windowSum/k,1) To avg
+
+if windowSum > best
+   best=windowSum
+
+  best_start<-right-k+1
+return avg,best_start +1 
+
+
+
+
+Dry run 
+[62, 70, 68, 75, 81, 79]
+k=3
+
+avg-->[]
+  windowSum=0
+ best=0
+best_Start=0
+  
+1.r=0
+  windowSum=0+62=62
+2.r=1
+windowSum=62+70=132
+3.r=2
+w_s=132+68=200
+
+if 2>=3 no
+if 2>=2(k-1)yes
+  avg[66.6]
+
+if 200 >0
+best=200
+
+
+4.r=3
+
+w_s=200+75 =275
+if 4>=3 yes
+w_s=275-score[4-3+1]=>> 275-62=213
+if r >= 2
+    71.0
+append [66.6,71.0]
+if 213 > 200
+  best=213
+
+5.r=4
+w_s=213+81=294
+ if 4>=3
+   w_s=294-score[4-3]
+          =294-70=224
+  w_s=224//
+if 4>=2
+   
+74.6
+append [66.6,71.0,74.6]
+ if 224 > 213
+best=224
+
+6.r=5
+w_s=224+79=303
+ 373-68=235
+w_s=235
+235>224
+best=235
+235/3=78.3
+
+
+append [66.6,71.0,74.6,78.3]
+output
+[66.6,71.0,74.6,78.3]
