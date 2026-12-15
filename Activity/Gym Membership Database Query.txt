@@ -1,1 +1,47 @@
+Gym Membership Database
 
+create database GymDB;
+use GymDB;
+
+create table Member (member_id int primary key auto_increment,
+name varchar(50) not null,
+email varchar(50) unique,
+plan varchar(50) default 'basic',
+age int check(age >= 16));
+
+create table visit(
+member_id int,
+visit_date date,
+primary key(member_id,visit_date),
+foreign key(member_id) references member(member_id));
+
+alter table Member add phone varchar(15);
+
+insert into member(name,email,age,phone) values('Asha', 'asha@mail.com', 25, '9000000001'),
+('Bala', 'bala@mail.com', 30, '9000000002'),
+('Chitra', 'chitra@mail.com', 22, '9000000003');
+
+insert into visit(member_id,visit_date) 
+VALUES
+(1, '2026-02-01'),
+(2, '2026-02-02'),
+(3, '2026-02-03');
+
+SET SQL_SAFE_UPDATES = 0;
+update member set plan='premium'where name ='Bala';
+SET SQL_SAFE_UPDATES = 1;
+select * from member;
+
+ delete from visit where member_id=3;
+
+select * from member;
+select*from visit;
+
+select
+    m.name,
+    COUNT(v.visit_date) AS visit_count
+from Member m
+LEFT JOIN Visit v
+ON m.member_id = v.member_id
+GROUP BY m.member_id, m.name
+ORDER BY m.name;
