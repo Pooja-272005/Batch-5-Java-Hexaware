@@ -1,1 +1,28 @@
+***
 
+Scenario: Employee Salary Management .The HR department wants a stored procedure to increase an employee's salary.
+Business requirements:
+Receive employee ID.,Receive increment percentage.,Check whether the employee exists.,If the employee exists, update the salary.,If the employee doesn't exist, display an appropriate message
+Candidate task: Create a stored procedure named IncreaseEmployeeSalary.
+
+***
+
+
+delimiter $$
+create procedure IncreaseEmployeeSalary(in emp_id int,in percentage_increse decimal(10,2))
+begin
+declare employee_count int;
+select count(*) into employee_count from employees  where employee_id=emp_id;
+if employee_count > 0 then
+  update employees set salary=salary+(salary*percentage_increse)/100 where employee_id=emp_id;
+  select 'Salary updated successfully' AS message;
+else 
+           select'employee not exist' AS message;
+end if;
+end $$
+delimiter ;
+
+call IncreaseEmployeeSalary(10,10);
+
+SELECT * FROM employees
+WHERE employee_id = 10;
