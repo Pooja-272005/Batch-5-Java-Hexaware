@@ -31,7 +31,7 @@ END
 
 ### **B. Binary Search**
 
-*Note: Orders must be sorted by orderId.*
+
 
 ```text
 BEGIN
