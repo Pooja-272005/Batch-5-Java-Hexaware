@@ -1,8 +1,8 @@
-
-                                                                                    ####Set 1 – Retail Order Desk
-                                                                                    ###Linear Search and Binary Search
+##Set 1 – Retail Order Desk
+##Linear Search and Binary Search
 ##A. Linear Search
-## ** BEGIN
+## 
+BEGIN
     READ orders
     READ targetOrderId
 
@@ -24,9 +24,13 @@
         PRINT "Order Not Found"
     END IF
 END
-**
-##B. Binary Search
-## ** BEGIN
+
+
+
+##
+B. Binary Search
+## 
+BEGIN
     READ sorted orders
     READ targetOrderId
 
@@ -55,4 +59,4 @@ END
         PRINT "Order Not Found"
     END IF
 END
-**
+
