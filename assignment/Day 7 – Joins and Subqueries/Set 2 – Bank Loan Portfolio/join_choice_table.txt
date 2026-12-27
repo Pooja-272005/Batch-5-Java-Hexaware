@@ -1,0 +1,79 @@
+
+
+1. CUSTOMERS WHO HAVE TAKEN AT LEAST ONE LOAN
+
+JOIN:
+We use INNER JOIN between Customers and Loans because we need only customers who have matching loan records.
+
+2. LOANS GREATER THAN ₹5,00,000
+
+WHERE:
+We use WHERE to filter loans based on the loan_amount condition. Only loans greater than 500000 are displayed.
+
+3. CUSTOMER NAME, LOAN AMOUNT AND BRANCH NAME
+
+JOIN:
+We use INNER JOIN between Customers, Loans and Branches because the required information is stored in three different tables.
+- Customers provides customer names.
+- Loans provides loan amounts.
+- Branches provides branch names.
+
+4. CUSTOMERS WHO HAVE TAKEN LOANS FROM MORE THAN ONE BRANCH
+
+JOIN, GROUP BY AND HAVING:
+We use JOIN to connect Customers and Loans.
+GROUP BY groups loan records customer-wise.
+COUNT(DISTINCT branch_id) counts the number of unique branches for each customer.
+HAVING filters customers who have taken loans from more than one branch.
+
+5. GUARANTORS WHO ARE ALSO BORROWERS
+
+JOIN:
+We use JOIN to connect Customers, Loan_Guarantors and Loans.
+We compare the guarantor_customer_id with the customer_id in Loans to identify customers who are both guarantors and borrowers.
+DISTINCT avoids duplicate customer records.
+
+6. BRANCHES THAT DO NOT HAVE ANY LOANS
+
+LEFT JOIN AND IS NULL:
+We use LEFT JOIN to display all branches, including branches without loans.
+IS NULL checks for branches that do not have matching loan records.
+
+7. LOANS OVERDUE BY MORE THAN THREE INSTALLMENTS
+
+WHERE, GROUP BY AND HAVING:
+We use WHERE to identify unpaid installments whose due dates are earlier than the current date.
+GROUP BY groups installments based on loan_id.
+COUNT(*) counts overdue installments for each loan.
+HAVING filters loans with more than three overdue installments.
+
+8. CUSTOMERS WHOSE TOTAL LOAN AMOUNT IS GREATER THAN THEIR BRANCH AVERAGE
+
+JOIN, GROUP BY, HAVING AND CORRELATED SUBQUERY:
+We use JOIN to connect Customers and Loans.
+GROUP BY groups loan amounts customer-wise and branch-wise.
+SUM() calculates the total loan amount.
+The correlated subquery calculates the average loan amount for the same branch.
+HAVING compares the customer's total loan amount with the average loan amount of that branch.
+
+The subquery is correlated because it refers to branch_id from the outer query.
+
+9. CUSTOMERS WHO HAVE TAKEN LOANS BUT HAVE NOT MADE ANY REPAYMENT IN THE LAST 60 DAYS
+
+EXISTS AND NOT EXISTS:
+We use EXISTS to check whether a customer has taken at least one loan.
+We use NOT EXISTS to check whether that loan has no repayment record in the last 60 days.
+The subqueries are correlated because they refer to customer_id and loan_id from the outer query.
+
+10. BRANCHES WHOSE HIGHEST LOAN IS GREATER THAN THE AVERAGE OF ALL BRANCH MAXIMUMS
+
+NESTED SUBQUERY, MAX(), AVG(), GROUP BY AND HAVING:
+The inner query uses MAX() and GROUP BY to find the highest loan amount for each branch.
+The middle query uses AVG() to calculate the average of all branch maximum loan amounts.
+The outer query uses GROUP BY and HAVING to display branches whose highest loan amount is greater than the calculated average.
+
+This is an uncorrelated nested subquery because the inner queries do not depend on the outer query.
+
+CONCLUSION
+
+This assignment helped me understand different types of JOINs, aggregate functions, GROUP BY, HAVING, correlated subqueries, uncorrelated subqueries, EXISTS, NOT EXISTS and nested subqueries. I used these SQL concepts to solve real-world banking scenarios.

@@ -1,0 +1,52 @@
+Task 5 – Join Choice Table
+
+
+1. Find shipments delayed by more than two days with carrier names.
+Join Type: INNER JOIN
+Reason: To display only matching shipments and carrier details.
+
+2. Find hubs that have no outbound shipments.
+Join Type: LEFT JOIN
+Reason: To include all hubs and identify hubs without shipments.
+
+3. Display all employees along with their supervisor names.
+Join Type: SELF JOIN
+Reason: To connect employees with their supervisors from the same table.
+
+4. Find all shipments with their customer names.
+Join Type: INNER JOIN
+Reason: To display shipments with matching customer details.
+
+5. Display all shipments with origin and destination hub names.
+Join Type: INNER JOIN
+Reason: To get matching origin and destination hub details.
+
+6. Find customers who have never made any shipments.
+Join Type: LEFT JOIN
+Reason: To identify customers without matching shipments.
+
+7. Display all carriers and their shipments, including carriers with no shipments.
+Join Type: RIGHT JOIN
+Reason: To include all carriers, even if they have no matching shipments.
+
+8. Find employees who are not assigned to any shipments.
+Join Type: LEFT JOIN
+Reason: To identify employees without assigned shipments.
+
+9. Display all hubs and the number of shipments originating from each hub.
+Join Type: LEFT JOIN
+Reason: To include all hubs, even those with zero outbound shipments.
+
+10. Find shipments with customer, carrier and employee names.
+Join Type: MULTIPLE INNER JOINS
+Reason: To combine matching details from multiple tables.
+
+Conclusion:
+
+INNER JOIN: Returns only matching records from both tables.
+
+LEFT JOIN: Returns all records from the left table and matching records from the right table.
+
+RIGHT JOIN: Returns all records from the right table and matching records from the left table.
+
+SELF JOIN: Joins a table with itself.

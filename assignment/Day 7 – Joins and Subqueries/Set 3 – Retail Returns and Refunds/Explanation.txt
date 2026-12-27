@@ -1,0 +1,366 @@
+
+# SET 3 – RETAIL RETURNS AND REFUNDS
+## Explanation Notes
+
+## 1. Business Scenario
+
+The retailer wants to analyse product returns, customer refunds, store performance and employee relationships.
+
+SQL queries are used to identify return patterns, calculate refund amounts and generate useful business reports.
+
+---
+
+## 2. Explanation of 10 SQL Queries
+
+### Q1. Products with Return Rate Above 10%
+
+**Concepts Used:**
+- JOIN
+- SUM()
+- GROUP BY
+- HAVING
+
+**Explanation:**
+
+First, the products table is joined with the returns table using product_id.
+
+SUM() calculates the total returned quantity for each product.
+
+The return rate is calculated by dividing the total returned quantity by the sold quantity and multiplying by 100.
+
+HAVING filters products whose return rate is greater than 10%.
+
+### Q2. Customers Who Have Returns but Have Not Received Any Refund
+
+**Concepts Used:**
+- JOIN
+- GROUP BY
+- HAVING
+- CASE
+
+**Explanation:**
+
+The customers table is joined with the returns table.
+
+CASE checks whether each return has received a positive refund.
+
+HAVING filters customers whose number of positive refunds is zero.
+
+### Q3. Store with the Highest Total Refund Value
+
+**Concepts Used:**
+- JOIN
+- SUM()
+- GROUP BY
+- ORDER BY
+- LIMIT
+
+**Explanation:**
+
+The stores table is joined with the returns table.
+
+SUM() calculates the total refund amount for each store.
+
+ORDER BY sorts the stores in descending order of refund amount.
+
+LIMIT 1 displays the store with the highest refund value.
+
+### Q4. Employees and Their Managers
+
+**Concepts Used:**
+- SELF JOIN
+- LEFT JOIN
+
+**Explanation:**
+
+SELF JOIN joins the employees table with itself.
+
+The alias e represents the employee, and m represents the manager.
+
+The condition e.manager_id = m.employee_id connects employees with their managers.
+
+LEFT JOIN displays all employees, including employees who do not have a manager.
+
+### Q5. Customers Who Have Returned More Products Than the Average
+
+**Concepts Used:**
+- JOIN
+- SUM()
+- GROUP BY
+- HAVING
+- Nested Subqueries
+- AVG()
+
+**Explanation:**
+
+The inner subquery calculates the total returned quantity for each customer.
+
+The next subquery calculates the average of those customer totals.
+
+The main query compares each customer's total return quantity with the calculated average.
+
+Only customers whose return quantity is greater than the average are displayed.
+
+### Q6. Products That Have Never Been Returned
+
+**Concepts Used:**
+- NOT IN
+- NOT EXISTS
+- IS NOT NULL
+
+**Explanation:**
+
+NOT IN checks whether a product ID is absent from the list of returned product IDs.
+
+NOT EXISTS checks whether there is no matching return record for a product.
+
+If the NOT IN subquery contains NULL, the comparison can become UNKNOWN and may return no rows.
+
+This problem is corrected by filtering NULL values using IS NOT NULL or by using NOT EXISTS.
+
+### Q7. Compare Store Refunds Within the Same Region Using ANY and ALL
+
+**Concepts Used:**
+- JOIN
+- SUM()
+- GROUP BY
+- ANY
+- ALL
+- Subqueries
+
+**Explanation:**
+
+First, the total refund amount is calculated for each store.
+
+The subquery finds refund totals for other stores belonging to the same region.
+
+ANY returns stores whose refund amount is greater than at least one other store's refund amount.
+
+ALL returns stores whose refund amount is greater than every other store's refund amount.
+
+The current store is excluded from the comparison.
+
+### Q8. Top Three Customers Based on Total Refund Amount
+
+**Concepts Used:**
+- JOIN
+- SUM()
+- GROUP BY
+- ORDER BY
+- LIMIT
+
+**Explanation:**
+
+The customers table is joined with the returns table.
+
+SUM() calculates the total refund amount for each customer.
+
+ORDER BY sorts customers from highest refund amount to lowest refund amount.
+
+LIMIT 3 displays the top three customers.
+
+### Q9. Products Whose Total Return Quantity Is Greater Than the Average
+
+**Concepts Used:**
+- JOIN
+- SUM()
+- GROUP BY
+- HAVING
+- Nested Subqueries
+- AVG()
+
+**Explanation:**
+
+The inner subquery calculates the total returned quantity for each product.
+
+The next subquery calculates the average return quantity across all products.
+
+The main query compares each product's total return quantity with the average.
+
+Products with a return quantity greater than the average are displayed.
+
+### Q10. Stores Where Every Returned Product Has Received a Refund
+
+**Concepts Used:**
+- EXISTS
+- NOT EXISTS
+- IS NULL
+
+**Explanation:**
+
+EXISTS checks whether the store has at least one return record.
+
+NOT EXISTS checks whether there is any return record without a valid refund.
+
+The query excludes stores that have a NULL, zero or negative refund amount.
+
+Therefore, only stores where every return has received a positive refund are displayed.
+
+---
+
+## 3. NULL Pitfall with NOT IN and NOT EXISTS
+
+**Problem:**
+
+NOT IN may produce unexpected results when its subquery contains NULL.
+
+For example, if the returns table contains product IDs 101, 102 and NULL, the NOT IN comparison may return no products.
+
+**Solution:**
+
+There are two ways to correct this:
+
+1. Filter NULL values using IS NOT NULL.
+2. Use NOT EXISTS instead of NOT IN.
+
+NOT EXISTS is safer when NULL values are present because it checks for matching rows.
+
+---
+
+## 4. Nested Subqueries
+
+Two nested subqueries are demonstrated in this assignment.
+
+### Example 1: Q5 – Customer Return Analysis
+
+Execution steps:
+
+1. Calculate total returned quantity for each customer.
+2. Calculate the average of all customer totals.
+3. Find customers whose totals are greater than the average.
+
+Sample customer totals:
+
+| Customer | Total Returns |
+|---|---:|
+| Arun | 10 |
+| Priya | 20 |
+| Rahul | 30 |
+| Sneha | 40 |
+
+Average = 25.
+
+**Expected Result:**
+
+| Customer | Total Returns |
+|---|---:|
+| Rahul | 30 |
+| Sneha | 40 |
+
+### Example 2: Q9 – Product Return Analysis
+
+Execution steps:
+
+1. Calculate total returned quantity for each product.
+2. Calculate the average of all product totals.
+3. Find products whose totals are greater than the average.
+
+Sample product totals:
+
+| Product | Total Quantity |
+|---|---:|
+| Laptop | 10 |
+| Mobile | 20 |
+| Keyboard | 30 |
+| Mouse | 40 |
+
+Average = 25.
+
+**Expected Result:**
+
+| Product | Total Quantity |
+|---|---:|
+| Keyboard | 30 |
+| Mouse | 40 |
+
+Note: These are illustrative execution results. Actual results depend on the database records.
+
+---
+
+## 5. Query Optimization When Data Volume Grows 100 Times
+
+If the database grows from 10,000 records to 1,000,000 records, query performance may decrease.
+
+The following techniques can improve performance.
+
+### Q1. Product Return Rate
+
+Create an index on returns(product_id).
+
+Maintain product sales and return summaries to avoid repeated calculations.
+
+### Q2. Customers Without Refunds
+
+Create an index on returns(customer_id).
+
+Use efficient conditional aggregation to identify customers without refunds.
+
+### Q3. Highest Store Refund
+
+Create an index on returns(store_id).
+
+Maintain pre-aggregated refund totals for faster reporting.
+
+### Q4. Employee and Manager Details
+
+Create an index on employees(manager_id).
+
+Use the employee_id primary key to improve matching performance.
+
+### Q5. Customer Return Average
+
+Create an index on returns(customer_id).
+
+Pre-aggregate customer return quantities to reduce repeated calculations.
+
+### Q6. Products Never Returned
+
+Create an index on returns(product_id).
+
+Prefer NOT EXISTS when NULL values are possible.
+
+### Q7. Store Refund Comparison
+
+Create indexes on stores(region, store_id) and returns(store_id).
+
+Pre-aggregate store refund totals for faster regional comparisons.
+
+### Q8. Top Three Customers
+
+Create an index on returns(customer_id).
+
+Maintain customer refund summary tables for frequently requested reports.
+
+### Q9. Product Return Average
+
+Create an index on returns(product_id).
+
+Pre-aggregate product return quantities instead of calculating totals repeatedly.
+
+### Q10. Stores Where Every Return Has a Refund
+
+Create an index on returns(store_id, refund_amount).
+
+Use EXISTS and NOT EXISTS to check matching records efficiently.
+
+---
+
+## 6. Common Optimization Techniques
+
+1. **Indexing:** Helps retrieve records faster.
+2. **EXPLAIN:** Helps understand the query execution plan.
+3. **Pre-aggregation:** Stores frequently calculated totals for faster reporting.
+4. **Avoid SELECT *:** Retrieves only the required columns.
+5. **Partitioning:** Divides large tables into smaller manageable sections when appropriate.
+
+---
+
+## 7. Conclusion
+
+This assignment demonstrates advanced SQL concepts using a retail returns and refunds business scenario.
+
+It covers joins, self joins, aggregate functions, subqueries, nested subqueries, ANY, ALL, EXISTS, NOT EXISTS and NULL handling.
+
+It also explains how query performance can be improved when the database grows significantly.
+
+These queries help the retailer analyse customer behaviour, product returns, store performance and refund information efficiently.
