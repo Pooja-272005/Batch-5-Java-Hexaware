@@ -76,4 +76,6 @@ This is an uncorrelated nested subquery because the inner queries do not depend 
 
 CONCLUSION
 
-This assignment helped me understand different types of JOINs, aggregate functions, GROUP BY, HAVING, correlated subqueries, uncorrelated subqueries, EXISTS, NOT EXISTS and nested subqueries. I used these SQL concepts to solve real-world banking scenarios.
+This assignment helped me understand different types of JOINs, aggregate functions, GROUP BY, HAVING,
+correlated subqueries, uncorrelated subqueries, EXISTS, NOT EXISTS and nested subqueries.
+I used these SQL concepts to solve real-world banking scenarios.
