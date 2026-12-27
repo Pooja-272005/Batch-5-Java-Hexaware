@@ -1,5 +1,3 @@
-Task 5 – Join Choice Table
-
 
 1. Find shipments delayed by more than two days with carrier names.
 Join Type: INNER JOIN
