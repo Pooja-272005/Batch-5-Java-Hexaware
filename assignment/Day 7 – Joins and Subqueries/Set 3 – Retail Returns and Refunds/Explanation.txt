@@ -1,6 +1,5 @@
-
 # SET 3 – RETAIL RETURNS AND REFUNDS
-## Explanation Notes
+
 
 ## 1. Business Scenario
 
@@ -14,13 +13,13 @@ SQL queries are used to identify return patterns, calculate refund amounts and g
 
 ### Q1. Products with Return Rate Above 10%
 
-**Concepts Used:**
+Concepts Used:
 - JOIN
 - SUM()
 - GROUP BY
 - HAVING
 
-**Explanation:**
+Explanation:
 
 First, the products table is joined with the returns table using product_id.
 
@@ -32,13 +31,13 @@ HAVING filters products whose return rate is greater than 10%.
 
 ### Q2. Customers Who Have Returns but Have Not Received Any Refund
 
-**Concepts Used:**
+Concepts Used:
 - JOIN
 - GROUP BY
 - HAVING
 - CASE
 
-**Explanation:**
+Explanation:
 
 The customers table is joined with the returns table.
 
@@ -48,14 +47,14 @@ HAVING filters customers whose number of positive refunds is zero.
 
 ### Q3. Store with the Highest Total Refund Value
 
-**Concepts Used:**
+Concepts Used:
 - JOIN
 - SUM()
 - GROUP BY
 - ORDER BY
 - LIMIT
 
-**Explanation:**
+Explanation:
 
 The stores table is joined with the returns table.
 
@@ -67,11 +66,11 @@ LIMIT 1 displays the store with the highest refund value.
 
 ### Q4. Employees and Their Managers
 
-**Concepts Used:**
+Concepts Used:
 - SELF JOIN
 - LEFT JOIN
 
-**Explanation:**
+Explanation:
 
 SELF JOIN joins the employees table with itself.
 
@@ -83,7 +82,7 @@ LEFT JOIN displays all employees, including employees who do not have a manager.
 
 ### Q5. Customers Who Have Returned More Products Than the Average
 
-**Concepts Used:**
+Concepts Used:
 - JOIN
 - SUM()
 - GROUP BY
@@ -91,7 +90,7 @@ LEFT JOIN displays all employees, including employees who do not have a manager.
 - Nested Subqueries
 - AVG()
 
-**Explanation:**
+Explanation:
 
 The inner subquery calculates the total returned quantity for each customer.
 
@@ -103,12 +102,12 @@ Only customers whose return quantity is greater than the average are displayed.
 
 ### Q6. Products That Have Never Been Returned
 
-**Concepts Used:**
+Concepts Used:
 - NOT IN
 - NOT EXISTS
 - IS NOT NULL
 
-**Explanation:**
+Explanation:
 
 NOT IN checks whether a product ID is absent from the list of returned product IDs.
 
@@ -120,7 +119,7 @@ This problem is corrected by filtering NULL values using IS NOT NULL or by using
 
 ### Q7. Compare Store Refunds Within the Same Region Using ANY and ALL
 
-**Concepts Used:**
+Concepts Used:
 - JOIN
 - SUM()
 - GROUP BY
@@ -128,7 +127,7 @@ This problem is corrected by filtering NULL values using IS NOT NULL or by using
 - ALL
 - Subqueries
 
-**Explanation:**
+Explanation:
 
 First, the total refund amount is calculated for each store.
 
@@ -142,14 +141,14 @@ The current store is excluded from the comparison.
 
 ### Q8. Top Three Customers Based on Total Refund Amount
 
-**Concepts Used:**
+Concepts Used:
 - JOIN
 - SUM()
 - GROUP BY
 - ORDER BY
 - LIMIT
 
-**Explanation:**
+Explanation:
 
 The customers table is joined with the returns table.
 
@@ -161,7 +160,7 @@ LIMIT 3 displays the top three customers.
 
 ### Q9. Products Whose Total Return Quantity Is Greater Than the Average
 
-**Concepts Used:**
+Concepts Used:
 - JOIN
 - SUM()
 - GROUP BY
@@ -169,7 +168,7 @@ LIMIT 3 displays the top three customers.
 - Nested Subqueries
 - AVG()
 
-**Explanation:**
+Explanation:
 
 The inner subquery calculates the total returned quantity for each product.
 
@@ -181,12 +180,12 @@ Products with a return quantity greater than the average are displayed.
 
 ### Q10. Stores Where Every Returned Product Has Received a Refund
 
-**Concepts Used:**
+Concepts Used:
 - EXISTS
 - NOT EXISTS
 - IS NULL
 
-**Explanation:**
+Explanation:
 
 EXISTS checks whether the store has at least one return record.
 
@@ -200,13 +199,13 @@ Therefore, only stores where every return has received a positive refund are dis
 
 ## 3. NULL Pitfall with NOT IN and NOT EXISTS
 
-**Problem:**
+Problem:
 
 NOT IN may produce unexpected results when its subquery contains NULL.
 
 For example, if the returns table contains product IDs 101, 102 and NULL, the NOT IN comparison may return no products.
 
-**Solution:**
+Solution:
 
 There are two ways to correct this:
 
@@ -240,7 +239,7 @@ Sample customer totals:
 
 Average = 25.
 
-**Expected Result:**
+Expected Result:
 
 | Customer | Total Returns |
 |---|---:|
@@ -266,7 +265,7 @@ Sample product totals:
 
 Average = 25.
 
-**Expected Result:**
+Expected Result:
 
 | Product | Total Quantity |
 |---|---:|
@@ -347,11 +346,11 @@ Use EXISTS and NOT EXISTS to check matching records efficiently.
 
 ## 6. Common Optimization Techniques
 
-1. **Indexing:** Helps retrieve records faster.
-2. **EXPLAIN:** Helps understand the query execution plan.
-3. **Pre-aggregation:** Stores frequently calculated totals for faster reporting.
-4. **Avoid SELECT *:** Retrieves only the required columns.
-5. **Partitioning:** Divides large tables into smaller manageable sections when appropriate.
+1. Indexing: Helps retrieve records faster.
+2. EXPLAIN: Helps understand the query execution plan.
+3. Pre-aggregation: Stores frequently calculated totals for faster reporting.
+4. Avoid SELECT *: Retrieves only the required columns.
+5. Partitioning: Divides large tables into smaller manageable sections when appropriate.
 
 ---
 
